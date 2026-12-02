@@ -11,6 +11,7 @@ cover_image: ../images/episode-10-petra-uwe-square.jpg
 description: "If you lead a manufacturing or industrial company, you have probably seen this: an AI pilot looks great in the demo, and six months later it is still a pilot. Startups hit the same wall, with a prototype that impresses and a product that never ships."
 youtube_embed_url: "https://www.youtube.com/embed/8H5w0xeFfFM"
 listen_youtube_url: "https://youtu.be/8H5w0xeFfFM"
+listen_spotify_url: "https://open.spotify.com/episode/3BtX3qIOgAyaUQ4K2RC6Vp"
 ---
 
 ## Show Notes
