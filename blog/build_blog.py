@@ -167,6 +167,10 @@ def load_post(path: Path):
 IFRAME_ATTRS = 'title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen'
 
 
+def guest_label(post: dict) -> str:
+    return post.get("guest_label") or "Guest"
+
+
 def listen_buttons(post: dict, css_class: str = "listen-row") -> str:
     out = ""
     for key, label in (("listen_youtube_url", "YouTube"), ("listen_spotify_url", "Spotify"), ("listen_apple_url", "Apple Podcasts")):
@@ -184,7 +188,7 @@ def render_post_page(post: dict) -> str:
     else:
         cover_html = ""
 
-    guest_html = f'<div class="meta">Guest: {post["guest"]}</div>' if post.get("guest") else ""
+    guest_html = f'<div class="meta">{guest_label(post)}: {post["guest"]}</div>' if post.get("guest") else ""
 
     return f"""{PAGE_HEAD.format(title=post.get('title','Untitled'))}
 <div class="wrap">
@@ -236,7 +240,7 @@ def render_index(posts: list) -> str:
             cover_html = f'<img src="{cover}" alt="{p.get("title","")}" />'
         else:
             cover_html = '<div class="no-cover">No Cover Yet</div>'
-        guest_line = f'<div class="row-guest">Guest: {p["guest"]}</div>' if p.get("guest") else ""
+        guest_line = f'<div class="row-guest">{guest_label(p)}: {p["guest"]}</div>' if p.get("guest") else ""
         rows += f"""
         <div class="episode-row">
           <div class="row-art">{cover_html}</div>
