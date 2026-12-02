@@ -12,6 +12,7 @@ description: "If you lead a manufacturing or industrial company, you have probab
 youtube_embed_url: "https://www.youtube.com/embed/8H5w0xeFfFM"
 listen_youtube_url: "https://youtu.be/8H5w0xeFfFM"
 listen_spotify_url: "https://open.spotify.com/episode/3BtX3qIOgAyaUQ4K2RC6Vp"
+listen_apple_url: "https://podcasts.apple.com/us/podcast/moving-ai-from-pilot-to-production-5-lessons-from-years/id6819590943?i=1000805266613"
 ---
 
 ## Show Notes
