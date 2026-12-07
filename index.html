@@ -219,6 +219,14 @@
   .stat-item-num { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); display: block; }
   .stat-item-label { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); display: block; margin-top: 0.25rem; }
 
+  /* Partner universities */
+  .uni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .uni-item { margin: 0; }
+  .uni-card { background: #fff; border-radius: 4px; height: 130px; padding: 1.1rem 1.2rem; display: flex; align-items: center; justify-content: center; }
+  .uni-card img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  .uni-item figcaption { margin-top: 0.7rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate-light); text-align: center; line-height: 1.4; }
+  @media (max-width: 900px) { .uni-grid { grid-template-columns: repeat(2, 1fr); } .uni-card { height: 110px; } }
+
   /* MAX WIDTH */
   .mw { max-width: 1100px; margin: 0 auto; }
   .center { text-align: center; }
@@ -441,11 +449,11 @@
       <div class="carousel-dots" id="homeIncubatorCarouselDots"></div>
     </div>
 
-    <p class="section-body" style="margin:1.25rem auto 0;max-width:920px">A free program, drawing on our experience running incubators since 2010, to help founders build and scale technology companies through a curriculum led by investors and operators who have done it themselves. The 2027 Cohort is our Global Gateway program, in partnership with 7 Universities in India and Vietnam, to help founders in underserved markets reach the global market.</p>
+    <p class="section-body" style="margin:1.25rem auto 0;max-width:920px">A free program, drawing on our experience running incubators since 2010, to help founders build and scale technology companies through a curriculum led by investors and operators who have done it themselves. The 2027 Cohort is our Global Gateway program, in partnership with 8 Universities in India and Vietnam, to help founders in underserved markets reach the global market.</p>
 
     <div class="stat-grid-5" style="margin-top:1.75rem">
       <div class="stat-item">
-        <span class="stat-item-num">7</span>
+        <span class="stat-item-num">8</span>
         <span class="stat-item-label">Partner Universities</span>
       </div>
       <div class="stat-item">
@@ -464,6 +472,16 @@
         <span class="stat-item-num">Top 5</span>
         <span class="stat-item-label">May 2027 Demo Day</span>
       </div>
+    </div>
+    <div class="uni-grid">
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-aiem.png" alt="Agnel Institute of Engineering &amp; Management logo" loading="lazy"></div><figcaption>Agnel Institute of Engineering &amp; Management, Goa</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-bits-goa.png" alt="BITS Pilani, K K Birla Goa Campus logo" loading="lazy"></div><figcaption>BITS Pilani, K K Birla Goa Campus</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-don-bosco.png" alt="Don Bosco College of Engineering logo" loading="lazy"></div><figcaption>Don Bosco College of Engineering, Goa</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-gec.png" alt="Goa College of Engineering logo" loading="lazy"></div><figcaption>Goa College of Engineering, Goa</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-pcce.png" alt="Padre Concei&ccedil;&atilde;o College of Engineering logo" loading="lazy"></div><figcaption>Padre Concei&ccedil;&atilde;o College of Engineering, Goa</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-rit.png" alt="Shree Rayeshwar Institute of Engineering and Information Technology logo" loading="lazy"></div><figcaption>Shree Rayeshwar Institute of Engineering and Information Technology, Goa</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-hsb.png" alt="Hanoi School of Business and Management, Vietnam National University, Hanoi logo" loading="lazy"></div><figcaption>Hanoi School of Business and Management, VNU</figcaption></figure>
+        <figure class="uni-item"><div class="uni-card"><img src="images/uni-vinuni.png" alt="VinUniversity (VinUni) logo" loading="lazy"></div><figcaption>VinUniversity (VinUni)</figcaption></figure>
     </div>
     <div class="cta-row">
       <a class="btn-primary" href="incubator.html">Explore 2027 Cohort</a>
