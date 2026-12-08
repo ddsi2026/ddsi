@@ -1,5 +1,5 @@
 ---
-title: "10 Lessons on Industrial AI From 9 CEOs Who Have Done It"
+title: "10 Lessons on Industrial AI From CEOs Who Have Done It | Petra & Uwe Doerken"
 slug: episode-11
 category: podcast
 episode_number: 11
@@ -7,7 +7,7 @@ date: 2026-12-09
 display_date: "Coming on Dec 9, 2026"
 guest_label: Hosts
 guest: "Dr. Petra Doerken and Uwe Doerken, Managing Partners, D&D Legacy Capital"
-cover_image: ../images/episode-10-petra-uwe-square.jpg
+cover_image: ../images/episode-11-petra-uwe-square.jpg
 description: "If you lead a manufacturing or industrial company, you have heard a hundred opinions about AI this year. We spent Season 1 of our Leading Transformation podcast talking to people who have actually done it. They included a CEO running a factory with 15,000 SKUs, a turnaround CEO, an AI chip industry executive, a robotics PhD CEO flying drones through warehouses, a CEO who pioneered open-source AI, a procurement AI CEO, a former global logistics CEO and two of the best-known investors in tech."
 youtube_embed_url: "https://www.youtube.com/embed/heEeGomnpoM"
 listen_youtube_url: "https://youtu.be/heEeGomnpoM"

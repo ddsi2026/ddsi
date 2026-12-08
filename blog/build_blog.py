@@ -42,6 +42,7 @@ PAGE_HEAD = """<!DOCTYPE html>
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="8c8d3c1d-e4c5-4068-8870-3a759273063d" type="text/javascript"></script>
 <title>{title} | D&amp;D Strategic Impact</title>
+{social}
 <link rel="icon" href="../favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png" />
@@ -79,6 +80,7 @@ PAGE_HEAD = """<!DOCTYPE html>
   h1 {{ font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; max-width: none; }}
   .meta {{ font-size: 0.85rem; color: var(--slate); letter-spacing: 0.05em; margin-bottom: 2rem; }}
   .cover {{ width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 2.5rem; border: 1px solid rgba(201,168,76,0.15); }}
+  .episode-cover {{ width: 180px; height: 180px; object-fit: cover; display: block; margin: 0 0 1.5rem; border: 1px solid rgba(201,168,76,0.2); }}
   .video-embed {{ width: 100%; aspect-ratio: 16/9; margin: 0 auto 1.75rem; border: 1px solid rgba(201,168,76,0.15); background: var(--navy-mid); }}
   .video-embed iframe {{ display: block; width: 100%; height: 100%; border: 0; }}
   .listen-row {{ display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }}
@@ -167,6 +169,30 @@ def load_post(path: Path):
 IFRAME_ATTRS = 'title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen'
 
 
+def absolute_cover(cover: str) -> str:
+    if not cover:
+        return ""
+    return "https://www.ddstrategic.com/images/" + cover.rsplit("/", 1)[-1]
+
+
+def social_meta(title: str = "", description: str = "", image: str = "") -> str:
+    """Open Graph and description tags. Titles are already HTML-escaped and are not given an extra guest suffix."""
+    lines = []
+    if description:
+        lines.append(f'<meta name="description" content="{description}" />')
+    if title:
+        lines.append(f'<meta property="og:title" content="{title}" />')
+        lines.append(f'<meta name="twitter:title" content="{title}" />')
+    if description:
+        lines.append(f'<meta property="og:description" content="{description}" />')
+        lines.append(f'<meta name="twitter:description" content="{description}" />')
+    if image:
+        lines.append(f'<meta property="og:image" content="{image}" />')
+        lines.append(f'<meta name="twitter:image" content="{image}" />')
+        lines.append('<meta name="twitter:card" content="summary_large_image" />')
+    return "\n".join(lines)
+
+
 def guest_label(post: dict) -> str:
     return post.get("guest_label") or "Guest"
 
@@ -181,16 +207,20 @@ def listen_buttons(post: dict, css_class: str = "listen-row") -> str:
 
 
 def render_post_page(post: dict) -> str:
+    cover = post.get("cover_image") or ""
+    cover_img = f'<img class="episode-cover" src="{cover}" alt="{post.get("title","")} cover art" />' if cover else ""
     if post.get("youtube_embed_url"):
-        cover_html = f'<div class="video-embed"><iframe src="{post["youtube_embed_url"]}" {IFRAME_ATTRS}></iframe></div>'
-    elif post.get("cover_image"):
-        cover_html = f'<img class="cover" src="{post["cover_image"]}" alt="{post.get("title","")} cover art" />'
+        video_html = f'<div class="video-embed"><iframe src="{post["youtube_embed_url"]}" {IFRAME_ATTRS}></iframe></div>'
+        cover_html = f"{cover_img}\n  {video_html}" if cover_img else video_html
+    elif cover:
+        cover_html = f'<img class="cover" src="{cover}" alt="{post.get("title","")} cover art" />'
     else:
         cover_html = ""
 
     guest_html = f'<div class="meta">{guest_label(post)}: {post["guest"]}</div>' if post.get("guest") else ""
+    social = social_meta(post.get("title", ""), post.get("description", ""), absolute_cover(cover))
 
-    return f"""{PAGE_HEAD.format(title=post.get('title','Untitled'))}
+    return f"""{PAGE_HEAD.format(title=post.get('title','Untitled'), social=social)}
 <div class="wrap">
   <div class="tag">{post.get('category','Blog')}{' &middot; Episode ' + str(post['episode_number']) if post.get('episode_number') else ''}</div>
   <h1>{post.get('title','Untitled')}</h1>
@@ -237,14 +267,16 @@ def render_index(posts: list) -> str:
         if p.get("youtube_embed_url"):
             cover_html = f'<iframe src="{p["youtube_embed_url"]}" loading="lazy" {IFRAME_ATTRS}></iframe>'
         elif cover:
-            cover_html = f'<img src="{cover}" alt="{p.get("title","")}" />'
+            cover_html = f'<img src="{cover}" alt="{p.get("title","")} cover art" />'
         else:
             cover_html = '<div class="no-cover">No Cover Yet</div>'
+        thumb = f'<img class="row-cover" src="{cover}" alt="{p.get("title","")} cover art" />' if cover else ""
         guest_line = f'<div class="row-guest">{guest_label(p)}: {p["guest"]}</div>' if p.get("guest") else ""
         rows += f"""
         <div class="episode-row">
           <div class="row-art">{cover_html}</div>
           <div class="row-body">
+            {thumb}
             <div class="row-tag">{p.get('category','Blog')}{' &middot; Episode ' + str(p['episode_number']) if p.get('episode_number') else ''}</div>
             <a class="row-title" href="{p['slug']}.html">{p.get('title','Untitled')}</a>
             {guest_line}
@@ -253,7 +285,14 @@ def render_index(posts: list) -> str:
           </div>
         </div>"""
 
-    return f"""{PAGE_HEAD.format(title='Leading Transformation Podcast')}
+    lead = posts_sorted[0] if posts_sorted else {}
+    social = social_meta(
+        lead.get("title") or "Leading Transformation Podcast",
+        lead.get("description") or "",
+        absolute_cover(lead.get("cover_image", "")),
+    )
+
+    return f"""{PAGE_HEAD.format(title='Leading Transformation Podcast', social=social)}
 <style>
   .wrap {{ max-width: 1280px; }}
   h1 {{ margin-bottom: 1.25rem; max-width: none; font-size: clamp(2.6rem, 5.5vw, 4rem); }}
@@ -276,6 +315,7 @@ def render_index(posts: list) -> str:
   .row-links a:hover {{ border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }}
   .row-art {{ flex: 0 0 50%; aspect-ratio: 16/9; background: var(--navy-light); overflow: hidden; border: 1px solid rgba(201,168,76,0.15); }}
   .row-art img {{ width: 100%; height: 100%; object-fit: cover; }}
+  .row-cover {{ width: 96px; height: 96px; object-fit: cover; display: block; margin-bottom: 0.75rem; border: 1px solid rgba(201,168,76,0.2); }}
   .no-cover {{ width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); border: 1px dashed rgba(201,168,76,0.25); }}
   .row-body {{ flex: 1; min-width: 0; }}
   .row-tag {{ font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.6rem; }}
