@@ -80,7 +80,6 @@ PAGE_HEAD = """<!DOCTYPE html>
   h1 {{ font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; max-width: none; }}
   .meta {{ font-size: 0.85rem; color: var(--slate); letter-spacing: 0.05em; margin-bottom: 2rem; }}
   .cover {{ width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 2.5rem; border: 1px solid rgba(201,168,76,0.15); }}
-  .episode-cover {{ width: 180px; height: 180px; object-fit: cover; display: block; margin: 0 0 1.5rem; border: 1px solid rgba(201,168,76,0.2); }}
   .video-embed {{ width: 100%; aspect-ratio: 16/9; margin: 0 auto 1.75rem; border: 1px solid rgba(201,168,76,0.15); background: var(--navy-mid); }}
   .video-embed iframe {{ display: block; width: 100%; height: 100%; border: 0; }}
   .listen-row {{ display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }}
@@ -208,10 +207,10 @@ def listen_buttons(post: dict, css_class: str = "listen-row") -> str:
 
 def render_post_page(post: dict) -> str:
     cover = post.get("cover_image") or ""
-    cover_img = f'<img class="episode-cover" src="{cover}" alt="{post.get("title","")} cover art" />' if cover else ""
+    # Episode pages show the YouTube embed. The square cover stays in og:image
+    # and on the homepage, not beside the video.
     if post.get("youtube_embed_url"):
-        video_html = f'<div class="video-embed"><iframe src="{post["youtube_embed_url"]}" {IFRAME_ATTRS}></iframe></div>'
-        cover_html = f"{cover_img}\n  {video_html}" if cover_img else video_html
+        cover_html = f'<div class="video-embed"><iframe src="{post["youtube_embed_url"]}" {IFRAME_ATTRS}></iframe></div>'
     elif cover:
         cover_html = f'<img class="cover" src="{cover}" alt="{post.get("title","")} cover art" />'
     else:
@@ -270,13 +269,11 @@ def render_index(posts: list) -> str:
             cover_html = f'<img src="{cover}" alt="{p.get("title","")} cover art" />'
         else:
             cover_html = '<div class="no-cover">No Cover Yet</div>'
-        thumb = f'<img class="row-cover" src="{cover}" alt="{p.get("title","")} cover art" />' if cover else ""
         guest_line = f'<div class="row-guest">{guest_label(p)}: {p["guest"]}</div>' if p.get("guest") else ""
         rows += f"""
         <div class="episode-row">
           <div class="row-art">{cover_html}</div>
           <div class="row-body">
-            {thumb}
             <div class="row-tag">{p.get('category','Blog')}{' &middot; Episode ' + str(p['episode_number']) if p.get('episode_number') else ''}</div>
             <a class="row-title" href="{p['slug']}.html">{p.get('title','Untitled')}</a>
             {guest_line}
@@ -315,7 +312,6 @@ def render_index(posts: list) -> str:
   .row-links a:hover {{ border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }}
   .row-art {{ flex: 0 0 50%; aspect-ratio: 16/9; background: var(--navy-light); overflow: hidden; border: 1px solid rgba(201,168,76,0.15); }}
   .row-art img {{ width: 100%; height: 100%; object-fit: cover; }}
-  .row-cover {{ width: 96px; height: 96px; object-fit: cover; display: block; margin-bottom: 0.75rem; border: 1px solid rgba(201,168,76,0.2); }}
   .no-cover {{ width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); border: 1px dashed rgba(201,168,76,0.25); }}
   .row-body {{ flex: 1; min-width: 0; }}
   .row-tag {{ font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.6rem; }}

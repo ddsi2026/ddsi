@@ -7,7 +7,7 @@ date: 2026-12-16
 display_date: "Coming on Dec 16, 2026"
 guest_label: Hosts
 guest: "Dr. Petra Doerken and Uwe Doerken, Managing Partners, D&D Legacy Capital"
-cover_image: ../images/episode-12-seventhings-square.jpg
+cover_image: ../images/episode-12-seventhings-square-v2.jpg
 description: "If you lead a manufacturing or industrial company, your 2027 plan is probably built on how your market worked in 2024. A 30-person AI-native competitor, a supplier who answers you with an AI agent, and a December 2027 regulatory deadline could all change that."
 youtube_embed_url: "https://www.youtube.com/embed/wuMMb4hHQT4"
 listen_youtube_url: "https://youtu.be/wuMMb4hHQT4"

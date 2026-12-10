@@ -79,6 +79,13 @@
   @media (max-width: 860px) { .carousel-slide { flex: 0 0 100%; border-left: none; } }
 
   .startup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(201,168,76,0.12); max-width: 1400px; margin: 2.5rem auto 0; }
+  .featured-intro { max-width: 920px; margin-top: 1.5rem; }
+  .featured-intro p { color: var(--slate-light); font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.15rem; }
+  .feature-cta { display: flex; align-items: stretch; gap: 2.5rem; max-width: 920px; margin-top: 0.5rem; }
+  .feature-cta-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .feature-cta-caption { flex: 1 1 auto; color: var(--slate-light); font-size: 0.98rem; line-height: 1.7; margin-bottom: 1.25rem; }
+  .feature-cta-col .btn-primary,
+  .feature-cta-col .btn-ghost { margin-top: auto; text-align: center; }
   .startup-card { background: var(--navy-mid); padding: 3rem 2rem; text-align: center; }
   .startup-logo-img { height: 92px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
   .startup-logo-img img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
@@ -120,6 +127,8 @@
     .pg-hero { padding: 7rem 1.5rem 3rem; }
     .free-ecosystem-block { grid-template-columns: 1fr; }
     .startup-grid { grid-template-columns: 1fr; }
+    .feature-cta { flex-direction: column; gap: 2rem; }
+    .feature-cta-col { width: 100%; }
   }
 </style>
 </head>
@@ -199,39 +208,20 @@
 <section class="section">
   <div class="mw-full" style="padding:0 3rem">
     <div class="gold-rule"></div>
-    <h2 class="section-title">Featured startups of <em>Q4 2026</em></h2>
-    <div class="startup-grid">
-      <div class="startup-card">
-        <div class="startup-logo-img"><img src="images/logo-h2o.svg" alt="H2O AI logo"></div>
-        <div class="startup-name">H2O AI</div>
-        <div class="startup-desc">An end-to-end GenAI platform combining generative and predictive AI, built for secure deployment on private, air-gapped, and on-premises infrastructure.</div>
-      </div>
-      <div class="startup-card">
-        <div class="startup-logo-img"><img src="images/logo-gatherai-new.jpg" alt="Gather AI logo"></div>
-        <div class="startup-name">Gather AI</div>
-        <div class="startup-desc">A physical AI platform for logistics that uses vision technology and AI reasoning to give warehouses real-time inventory visibility and intelligence.</div>
-      </div>
-      <div class="startup-card">
-        <div class="startup-logo-img"><img src="images/logo-connexus.png" alt="Connexus logo"></div>
-        <div class="startup-name">Connexus</div>
-        <div class="startup-desc">An AI-powered platform that centralizes procurement, vendor management, insurance compliance, and revenue generation for real estate owners, operators, and service providers.</div>
-      </div>
-      <div class="startup-card">
-        <div class="startup-logo-img"><img src="images/logo-evolinq.png" alt="Evolinq logo"></div>
-        <div class="startup-name">Evolinq</div>
-        <div class="startup-desc">An AI procurement automation platform that deploys autonomous agents to manage purchase orders and supplier communication, without requiring ERP integration or supplier portal adoption.</div>
-      </div>
+    <h2 class="section-title">Featured Startups</h2>
+    <div class="featured-intro">
+      <p>Not every promising startup gets noticed. When we find startups we believe in, we send a curated list to our invited circle of investors and enterprise leaders. There is no fixed schedule. It goes out when we have something worth your attention, sometimes monthly, sometimes quarterly, sometimes with longer gaps in between. Some of these emails also carry invitations to private, invitation-only events.</p>
+      <p>For startups, it's a chance to be seen by investors who may fund you and by enterprise leaders who may become your first big customers. For investors, it's a way to refresh and enrich your deal flow with startups we've picked. For enterprise leaders, it's an early look at the companies solving real operational problems. It is free for everyone involved.</p>
     </div>
-
-    <div class="cta-row">
-      <a class="btn-primary btn-2line" href="https://forms.gle/DJ7dAG5DWdZwVxP66" target="_blank" rel="noopener">
-        <span class="btn-2line-top">For Startup Founders</span>
-        <span class="btn-2line-bottom">Apply to Be Featured</span>
-      </a>
-      <a class="btn-ghost btn-2line" href="index.html?inquiry=techhub#contact-section">
-        <span class="btn-2line-top">For Investors &amp; Enterprise Leaders</span>
-        <span class="btn-2line-bottom">Get Deal Flow &amp; Insights</span>
-      </a>
+    <div class="feature-cta">
+      <div class="feature-cta-col">
+        <p class="feature-cta-caption">Startup founders: Want your startup in front of investors and enterprise buyers? Apply to be considered.</p>
+        <a class="btn-primary" href="https://forms.gle/DJ7dAG5DWdZwVxP66" target="_blank" rel="noopener">Apply to Be Featured</a>
+      </div>
+      <div class="feature-cta-col">
+        <p class="feature-cta-caption">Investors and enterprise leaders: Want to be on the list? Tell us about yourself, and we'll schedule a call to get to know each other.</p>
+        <a class="btn-ghost" href="index.html?inquiry=techhub#contact-section">Get Deal Flow &amp; Insights</a>
+      </div>
     </div>
   </div>
 </section>
