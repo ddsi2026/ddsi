@@ -11,8 +11,8 @@ cover_image: ../images/episode-12-seventhings-square-v2.jpg
 description: "If you lead a manufacturing or industrial company, your 2027 plan is probably built on how your market worked in 2024. A 30-person AI-native competitor, a supplier who answers you with an AI agent, and a December 2027 regulatory deadline could all change that."
 youtube_embed_url: "https://www.youtube.com/embed/wuMMb4hHQT4"
 listen_youtube_url: "https://youtu.be/wuMMb4hHQT4"
-listen_spotify_url: "#"
-listen_apple_url: "#"
+listen_spotify_url: "https://open.spotify.com/episode/56da7zHVwnm6Si0GD1C1wX"
+listen_apple_url: "https://podcasts.apple.com/us/podcast/the-competitor-you-cant-see-yet-7-industrial-ai/id6819590943?i=1000807848107"
 ---
 
 ## Show Notes

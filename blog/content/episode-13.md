@@ -11,8 +11,8 @@ cover_image: ../images/episode-13-playbook90-square.jpg
 description: "If you lead a manufacturing or industrial company, you may start 2027 with more AI pilots than results. This episode is a 90-day plan to change that."
 youtube_embed_url: "https://www.youtube.com/embed/RafBkqTBWbY"
 listen_youtube_url: "https://youtu.be/RafBkqTBWbY"
-listen_spotify_url: "#"
-listen_apple_url: "#"
+listen_spotify_url: "https://open.spotify.com/episode/1Jc3qvWdTvxDdUHFBwZUoP"
+listen_apple_url: "https://podcasts.apple.com/us/podcast/90-day-action-plan-for-2027-from-a-season/id6819590943?i=1000809080220"
 ---
 
 ## Show Notes

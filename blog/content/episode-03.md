@@ -11,7 +11,7 @@ description: "Most AI pilots look impressive in a demo and never make it into pr
 youtube_embed_url: "https://www.youtube.com/embed/6N8zeAO-mM8?si=P-e7kvOSfjN2N5RU"
 listen_youtube_url: "https://youtu.be/6N8zeAO-mM8"
 listen_spotify_url: "https://open.spotify.com/episode/2SgjTtjzTsb1DvURQLbFkz?si=nJ95siXdRPC-SK-_ZQT2KQ"
-listen_apple_url: "https://podcasts.apple.com/us/podcast/leading-transformation/id6819590943"
+listen_apple_url: "https://podcasts.apple.com/us/podcast/why-ai-demos-fail-in-production-from-a-former/id6819590943?i=1000796452989"
 ---
 
 ## Show Notes

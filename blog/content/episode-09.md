@@ -10,7 +10,7 @@ cover_image: ../images/episode-09-tim-square.jpg
 description: "Every manufacturer is being told to bring in AI and robots. Few are told how to do it without putting the plant, or their people, at risk."
 youtube_embed_url: "https://www.youtube.com/embed/zfpDro-VFn4"
 listen_youtube_url: "https://youtu.be/zfpDro-VFn4"
-listen_spotify_url: "https://spotifycreators-web.app.link/e/q3f6HnAKl8b"
+listen_spotify_url: "#"
 listen_apple_url: "https://podcasts.apple.com/us/podcast/leading-transformation/id6819590943?i=1000803942732"
 ---
 
