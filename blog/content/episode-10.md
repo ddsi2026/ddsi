@@ -31,7 +31,7 @@ Dr. Petra Doerken and Uwe Doerken have spent more than 15 years helping founders
 
 Also in this episode: where AI-native talent and solutions will come from, why the founders in the program learn from the same Leading Transformation episodes as enterprise executives, and how enterprise leaders and investors can take part.
 
-The Global Gateway Incubator 2027 runs for 16 weeks live on Zoom, from January 5 to April 24, 2027, with a virtual Demo Day in May for the top five teams. Partner universities are Agnel Institute of Engineering and Management; BITS Pilani, K K Birla Goa Campus; Don Bosco College of Engineering; Goa College of Engineering; Padre Conceição College of Engineering (all in Goa, India); Hanoi School of Business and Management, Vietnam National University; and VinUniversity (Hanoi, Vietnam).
+The Global Gateway Incubator 2027 runs for 16 weeks live on Zoom, from January 5 to April 24, 2027, with a virtual Demo Day on Tuesday, May 18, 2027 for the top five teams. Partner universities are Agnel Institute of Engineering and Management; BITS Pilani, K K Birla Goa Campus; Don Bosco College of Engineering; Goa College of Engineering; Padre Conceição College of Engineering (all in Goa, India); Hanoi School of Business and Management, Vietnam National University; and VinUniversity (Hanoi, Vietnam).
 
 You can join as a Demo Day judge, an in-kind partner, or a cash sponsor at the $1,000, $2,000, or $5,000 level. All cash sponsorship goes to the founders' prizes. Write to techhub@ddlegacycapital.com or see the [incubator page](../incubator.html).
 

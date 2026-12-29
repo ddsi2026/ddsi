@@ -184,6 +184,7 @@
     .cal-table td.cal-pt, .cal-table td.cal-in, .cal-table td.cal-vn { width: auto; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
     .cal-table td.cal-pt::before, .cal-table td.cal-in::before, .cal-table td.cal-vn::before { content: attr(data-label); color: var(--slate); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
     .cal-wk::before { content: "Week "; font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
+    .cal-wk:empty::before { content: none; }
     .cal-table td.cal-pt.cal-empty { display: none; }
     .cal-speaker .cal-pt { background: none; }
     .cal-vac td { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
@@ -231,7 +232,7 @@
       <div class="stat-item"><span class="stat-item-num">14</span><span class="stat-item-label">Founding Teams</span></div>
       <div class="stat-item"><span class="stat-item-num">16 Weeks</span><span class="stat-item-label">Jan to Apr 2027</span></div>
       <div class="stat-item"><span class="stat-item-num">100%</span><span class="stat-item-label">Free of Cost</span></div>
-      <div class="stat-item"><span class="stat-item-num">Top 5</span><span class="stat-item-label">May 2027 Demo Day</span></div>
+      <div class="stat-item"><span class="stat-item-num">Top 5</span><span class="stat-item-label">May 18, 2027 Demo Day</span></div>
     </div>
 
     <div class="carousel" id="incubatorPageCarousel">
@@ -362,10 +363,11 @@
         <tr class="cal-working"><td class="cal-wk" data-label="Week">14</td><td class="cal-date" data-label="Date">Sat, Apr 17, 2027</td><td class="cal-sess" data-label="Session"><span class="cal-pill cal-pill-working">Working Session</span></td><td class="cal-topic" data-label="Topic">Legal checklist: Delaware setup, IP and contracts: Petra Doerken, Uwe Doerken and Shriram Phadte</td><td class="cal-pt cal-empty" data-label="US Pacific"></td><td class="cal-in" data-label="India">3:00 to 8:00 PM</td><td class="cal-vn" data-label="Vietnam">4:30 to 9:30 PM</td></tr>
         <tr class="cal-speaker"><td class="cal-wk" data-label="Week">15</td><td class="cal-date" data-label="Date">Tue, Apr 20, 2027</td><td class="cal-sess" data-label="Session"><span class="cal-pill cal-pill-speaker">Speaker Session</span></td><td class="cal-topic" data-label="Topic">Fundraising and pitching: Pano Anthos and Eddie Ma</td><td class="cal-pt" data-label="US Pacific">8:00 to 10:00 AM</td><td class="cal-in" data-label="India">8:30 to 10:30 PM</td><td class="cal-vn" data-label="Vietnam">10:00 PM to 12:00 AM</td></tr>
         <tr class="cal-working"><td class="cal-wk" data-label="Week">16</td><td class="cal-date" data-label="Date">Sat, Apr 24, 2027</td><td class="cal-sess" data-label="Session"><span class="cal-pill cal-pill-working">Working Session</span></td><td class="cal-topic" data-label="Topic">Pitch deck and final rehearsal: Petra Doerken, Uwe Doerken and Shriram Phadte</td><td class="cal-pt cal-empty" data-label="US Pacific"></td><td class="cal-in" data-label="India">3:00 to 8:00 PM</td><td class="cal-vn" data-label="Vietnam">4:30 to 9:30 PM</td></tr>
+        <tr class="cal-speaker"><td class="cal-wk" data-label="Week"></td><td class="cal-date" data-label="Date">Tue, May 18, 2027</td><td class="cal-sess" data-label="Session"><span class="cal-pill cal-pill-speaker">Demo Day</span></td><td class="cal-topic" data-label="Topic">The top 5 teams present to investors and enterprise leaders</td><td class="cal-pt" data-label="US Pacific">8:00 to 10:00 AM</td><td class="cal-in" data-label="India">8:30 to 10:30 PM</td><td class="cal-vn" data-label="Vietnam">10:00 PM to 12:00 AM</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="cal-demo"><span class="cal-demo-title">Demo Day <em>May 2027</em></span><span class="cal-demo-text">On Zoom. The top 5 teams present to investors and enterprise leaders.</span></div>
+    <div class="cal-demo"><span class="cal-demo-title">Demo Day <em>Tue, May 18, 2027</em></span><span class="cal-demo-text">On Zoom, 8:00 to 10:00 AM US Pacific, 8:30 to 10:30 PM India, 10:00 PM to 12:00 AM Vietnam. The top 5 teams present to investors and enterprise leaders.</span></div>
     <p class="cal-foot">Schedule subject to change</p>
   </div>
 </section>
